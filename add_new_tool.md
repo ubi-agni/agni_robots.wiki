@@ -119,5 +119,5 @@ Calibration contain attachment offsets, dedicated to each instance of the tool, 
 
 2. Create symlinks in the platform directory
 
-  Example: ```schunk_hand_right_cal.xml -> ../default/schunk_hand_right_cal.xml```
+  Example:  in famula directory, ```schunk_hand_right_cal.xml -> ../default/schunk_hand_right_cal.xml```
  
