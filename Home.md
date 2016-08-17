@@ -16,4 +16,4 @@ The wrappers around existing URDF/Xacro descriptions permit to satisfy the const
 ## Tutorial
 
 * Instantiate existing arms with existing tools
-* Add a new tool and instantiate it
+* [Add a new tool](add_new_tool)
