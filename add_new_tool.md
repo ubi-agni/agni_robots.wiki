@@ -34,7 +34,7 @@
 
    Example: _agni_description/robots/schunk_hand.urdf.xacro_
 
-  Template code, where properties should be adapted to the required properties of the new tool.
+  Template code, where user properties should be added matching the required properties of the new tool. Note the prefix parameter should always be present and is the only one passed, user properties must be read from props variable as default values.
    ```xml
 <?xml version="1.0"?>
 <robot name="new_tool_name" xmlns:xacro="http://www.ros.org/wiki/xacro">
@@ -51,6 +51,22 @@
 
 4. Instantiate the tool within the template macro, using the existing macros of the new description package
 
+Example
+```xml
+<?xml version="1.0"?>
+<robot name="sdh" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find schunk_description)/urdf/sdh/sdh.urdf.xacro" />
+
+  <xacro:macro name="schunk_hand" params="prefix:=''">
+    <link name="${prefix}sdh_mount" />
+    <xacro:call name="schunk_sdh" parent="${prefix}sdh_mount" name="${prefix}sdh" >
+      <origin xyz="0 0 0" rpy="0 0 0}"/>
+    </xacro:call>
+
+  </xacro:macro>
+</robot>
+
+```
 
 
 ### Setting up properties 
